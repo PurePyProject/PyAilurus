@@ -47,7 +47,7 @@ pandas는 선택 패키지가 없으면 그 기능에서만 `ImportError`를 낸
 | `Styler`, `to_markdown` | `jinja2`, `tabulate` | 지원 |
 | Parquet, Feather, ORC, Arrow dtype | `pyarrow` (C++) | 제외 |
 | HDF5 | `tables` (C) | 제외 |
-| 그래프 | `matplotlib` (C++, NumPy C API 사용) | PyNumerus 배열을 직접 못 넘긴다. 리스트로 변환해 넘기는 방식을 5단계에서 검토 |
+| 그래프 | `matplotlib` (C++, NumPy C API 사용) | 1.0에서는 제외. 이후 순수 파이썬판인 PyDiagramma로 지원([11절](#11-후속-프로젝트)) |
 | Numba, Bottleneck, numexpr 가속 | C, LLVM | 제외. 옵션은 남기고 항상 파이썬 경로 사용 |
 
 pandas 3은 `pyarrow`가 없으면 파이썬 객체 저장소로 `str` dtype을 만든다. PyAilurus는 항상 이 경로를 쓴다.
@@ -184,7 +184,7 @@ PyNumerus가 준비되기 전에도 배열이 거의 필요 없는 `tslibs`의 �
 
 ### 5단계: 나머지 (0.5)
 - [ ] `Interval`, `Sparse`, `eval`/`query`(파이썬 엔진), `to_records`, 데이터프레임 교환 프로토콜
-- [ ] 확장 배열 API, 그래프 백엔드 검토
+- [ ] 확장 배열 API, 그래프 백엔드 등록 구조(실제 그래프는 PyDiagramma에서)
 - **완료 조건:** `tests/extension`, `tests/arrays`, `tests/computation`의 대상 항목이 통과한다.
 
 ### 6단계: 1.0
@@ -237,3 +237,12 @@ pandas는 다른 프로젝트의 코드도 포함한다. 해당 코드를 옮기
 | 메모리 | ARMv6 Raspberry Pi는 RAM이 작다. | `read_csv`의 `chunksize`를 2단계에서 함께 지원하고 임포트 크기를 잰다. |
 | Arrow | pandas가 Arrow 의존을 넓히는 추세라면 제외 범위가 커진다. | 버전을 올릴 때마다 `pyarrow` 없는 경로가 남아 있는지 확인한다. |
 | PyPI 이름 선점 | `pyailurus`는 2026-12-23 현재 비어 있지만 예약된 상태는 아니다. | PyNumerus 0.1 이후 되도록 일찍 배포한다. |
+
+## 11. 후속 프로젝트
+
+PyScientia(SciPy)와 PyDiagramma(Matplotlib)는 **PyNumerus와 PyAilurus가 모두 완성(1.0)된 뒤에 시작한다.** 둘 다 PyNumerus에 의존하고 PyAilurus를 지원한다. 이름과 확인할 일은 [PyNumerus 계획서 11절](https://github.com/PurePyProject/PyNumerus/blob/main/PLAN.md#11-후속-프로젝트)에 정리한다.
+
+PyAilurus 쪽에서 준비할 것은 두 가지다.
+
+- `DataFrame.plot`은 원본의 백엔드 구조를 유지해, 나중에 `diagramma`를 기본 백엔드로 연결할 수 있게 한다.
+- `interpolate`의 일부 방식처럼 SciPy를 쓰는 기능은 PyScientia가 나올 때까지 원본과 똑같이 `ImportError`를 낸다.
